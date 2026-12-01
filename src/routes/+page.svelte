@@ -1,4 +1,12 @@
 <script lang="ts">
+  import { BitsConfig } from 'bits-ui';
+  import { toast } from 'svelte-sonner';
+  import { Toaster } from '../lib/index.js';
+  import DialogDemo from './DialogDemo.svelte';
+  import MenuDemo from './MenuDemo.svelte';
+  import PaginationDemo from './PaginationDemo.svelte';
+  import ToastDemo from './ToastDemo.svelte';
+
   const colorTokens = [
     '--color-void',
     '--color-surface',
@@ -37,6 +45,20 @@
     { id: 'light', label: '라이트' },
     { id: 'dark', label: '다크' },
   ];
+
+  const toastMessages = {
+    success: '저장했습니다.',
+    error: '저장하지 못했습니다.',
+    info: '잠시 뒤 다시 시도하세요.',
+  };
+
+  let panels = $state<Record<string, HTMLElement>>({});
+  let toastDark = $state(false);
+
+  const showToast = (dark: boolean, kind: keyof typeof toastMessages) => {
+    toastDark = dark;
+    toast[kind](toastMessages[kind]);
+  };
 </script>
 
 <main class="mx-auto max-w-6xl px-5 py-6">
@@ -50,6 +72,7 @@
   <div class="grid gap-3 md:grid-cols-2">
     {#each modes as mode (mode.id)}
       <section
+        bind:this={panels[mode.id]}
         aria-labelledby="panel-{mode.id}"
         class:dark={mode.id === 'dark'}
         class="flex flex-col gap-8 rounded-xl border border-neutral-200 bg-white p-5 text-neutral-900 dark:border-neutral-800 dark:bg-(--color-void) dark:text-neutral-100"
@@ -121,7 +144,16 @@
             {/each}
           </ul>
         </div>
+
+        <BitsConfig defaultPortalTo={panels[mode.id]}>
+          <DialogDemo />
+          <MenuDemo />
+          <PaginationDemo />
+          <ToastDemo onToast={(kind) => showToast(mode.id === 'dark', kind)} />
+        </BitsConfig>
       </section>
     {/each}
   </div>
 </main>
+
+<Toaster dark={toastDark} />
