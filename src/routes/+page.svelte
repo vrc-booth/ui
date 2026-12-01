@@ -2,9 +2,16 @@
   import { BitsConfig } from 'bits-ui';
   import { toast } from 'svelte-sonner';
   import { Toaster } from '../lib/index.js';
+  import BlockDemo from './BlockDemo.svelte';
+  import ButtonDemo from './ButtonDemo.svelte';
+  import ChipBadgeDemo from './ChipBadgeDemo.svelte';
   import DialogDemo from './DialogDemo.svelte';
+  import EmptyStateDemo from './EmptyStateDemo.svelte';
+  import InputDemo from './InputDemo.svelte';
   import MenuDemo from './MenuDemo.svelte';
   import PaginationDemo from './PaginationDemo.svelte';
+  import SkeletonDemo from './SkeletonDemo.svelte';
+  import TabsSwitchDemo from './TabsSwitchDemo.svelte';
   import ToastDemo from './ToastDemo.svelte';
 
   const colorTokens = [
@@ -144,6 +151,14 @@
             {/each}
           </ul>
         </div>
+
+        <BlockDemo />
+        <ButtonDemo />
+        <InputDemo />
+        <ChipBadgeDemo />
+        <TabsSwitchDemo />
+        <EmptyStateDemo />
+        <SkeletonDemo />
 
         <BitsConfig defaultPortalTo={panels[mode.id]}>
           <DialogDemo />
