@@ -1,4 +1,10 @@
+import type { IconSearchOff } from '@tabler/icons-svelte';
 import type { Snippet } from 'svelte';
+import type {
+  HTMLAttributes,
+  HTMLInputAttributes,
+  HTMLTextareaAttributes,
+} from 'svelte/elements';
 
 export type DialogProps = {
   open?: boolean;
@@ -47,4 +53,144 @@ export type PaginationProps = {
 
 export type ToasterProps = {
   dark: boolean;
+};
+
+export type ButtonVariant =
+  | 'primary'
+  | 'secondary'
+  | 'secondary-raised'
+  | 'outline'
+  | 'text'
+  | 'icon'
+  | 'danger'
+  | 'danger-outline';
+
+type PressableAttributes = Omit<
+  HTMLAttributes<HTMLElement>,
+  'class' | 'children'
+> & {
+  href?: string;
+  target?: string;
+  rel?: string;
+  type?: 'button' | 'submit' | 'reset';
+  form?: string;
+  name?: string;
+  value?: string;
+};
+
+export type ButtonProps = PressableAttributes & {
+  variant?: ButtonVariant;
+  size?: 'default' | 'wide' | 'small';
+  surface?: 'page' | 'card';
+  pending?: boolean;
+  disabled?: boolean;
+  class?: string;
+  children: Snippet;
+};
+
+export type BlockProps = {
+  variant: 'card' | 'tile' | 'notice' | 'outline';
+  pressable?: boolean;
+  padding?: 'none' | 'sm' | 'md' | 'lg';
+  as?: 'div' | 'section' | 'article' | 'li' | 'nav' | 'a';
+  class?: string;
+  children: Snippet;
+} & Omit<HTMLAttributes<HTMLElement>, 'class' | 'children'> & {
+    href?: string;
+    rel?: string;
+    target?: string;
+  };
+
+export type InputProps = {
+  variant: 'search' | 'form' | 'outline-small';
+  surface?: 'page' | 'raised';
+  value?: string | number | null;
+  ref?: HTMLInputElement;
+  class?: string;
+} & Omit<HTMLInputAttributes, 'value' | 'class'>;
+
+export type TextareaProps = {
+  variant: 'form' | 'outline';
+  surface?: 'page' | 'raised';
+  value?: string | null;
+  ref?: HTMLTextAreaElement;
+  class?: string;
+} & Omit<HTMLTextareaAttributes, 'value' | 'class'>;
+
+export type ChipProps = PressableAttributes & {
+  variant: 'filter' | 'active' | 'tag' | 'subject';
+  class?: string;
+  children: Snippet;
+};
+
+export type BadgeProps = Omit<
+  HTMLAttributes<HTMLSpanElement>,
+  'class' | 'children'
+> & { class?: string } & (
+    | {
+        variant: 'count' | 'info' | 'sale' | 'lang';
+        tone?: never;
+        children: Snippet;
+      }
+    | { variant: 'status'; tone: 'red' | 'amber'; children: Snippet }
+    | { variant: 'dot'; tone?: never; children?: never }
+  );
+
+export type TabItem = { key: string; label: string } & (
+  | { href: string }
+  | { onselect: () => void }
+);
+
+export type TabsProps = {
+  items: TabItem[];
+  current: string;
+};
+
+export type SwitchProps = {
+  checked: boolean;
+  onCheckedChange?: (checked: boolean) => void;
+  disabled?: boolean;
+  class?: string;
+  children: Snippet;
+};
+
+export type EmptyStateProps = {
+  tone?: 'empty' | 'error';
+  title: string;
+  description?: string;
+  icon?: typeof IconSearchOff;
+  details?: Snippet;
+  children?: Snippet;
+  tertiary?: Snippet;
+};
+
+export type LoadErrorProps = {
+  labels: { message: string; retry: string };
+  pending: boolean;
+  onretry: () => void;
+  variant?: 'inline' | 'block';
+};
+
+export type LoadingLabels = { loading: string; slow: string };
+
+export type ListSkeletonProps = {
+  labels: LoadingLabels;
+  count: number;
+  lines?: number;
+  avatar?: boolean;
+  class?: string;
+};
+
+export type ProductGridSkeletonProps = {
+  labels: LoadingLabels;
+  count: number;
+  gridClass: string;
+  class?: string;
+};
+
+export type TextSkeletonProps = {
+  labels: LoadingLabels;
+  width?: string;
+  height?: string;
+  class?: string;
 };
