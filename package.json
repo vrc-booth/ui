@@ -1,0 +1,42 @@
+{
+  "name": "@vrc-booth/ui",
+  "version": "0.0.1",
+  "private": true,
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    "./theme.css": "./src/lib/theme.css"
+  },
+  "publishConfig": {
+    "exports": {
+      "./theme.css": "./dist/theme.css"
+    }
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "svelte-kit sync && svelte-package",
+    "check": "rm -rf .svelte-kit/.svelte-check && svelte-kit sync && svelte-check --tsgo --threshold error",
+    "format": "oxfmt .",
+    "lint": "oxlint && oxlint --type-aware -A all -A correctness -D typescript/no-unnecessary-type-assertion -D typescript/no-unnecessary-boolean-literal-compare && oxfmt --check ."
+  },
+  "devDependencies": {
+    "@sveltejs/kit": "^3.1.0",
+    "@sveltejs/package": "^3.0.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "oxfmt": "^0.74.0",
+    "oxlint": "^1.81.0",
+    "oxlint-tsgolint": "^7.0.2005",
+    "svelte": "^5.57.1",
+    "svelte-check": "^4.7.7",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~6.0.3",
+    "vite": "^8.2.4"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  }
+}

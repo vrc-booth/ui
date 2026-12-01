@@ -1,0 +1,10 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: 'Noto Sans KR', 'Noto Sans JP', sans-serif;
+  --color-void: #0a0a0a;
+  --color-surface: #171717;
+  --color-brand: #6d5dfc;
+  --color-brand-light: #9c93fb;
+  --color-brand-deep: #4a3fd1;
+}
