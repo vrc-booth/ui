@@ -10,3 +10,8 @@
   --color-brand-light: #9c93fb;
   --color-brand-deep: #4a3fd1;
 }
+
+@utility menu-item {
+  @apply flex items-center gap-2 rounded-md px-2.5 py-2 text-sm text-neutral-700 transition-colors;
+  @apply hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800;
+}
