@@ -11,7 +11,7 @@
   }: InputProps = $props();
 
   const looks = {
-    search: 'px-3 py-2 text-sm',
+    search: 'px-3 py-2 text-sm md:py-1.5',
     form: 'px-4 py-2.5',
     'outline-small': 'px-2.5 py-1.5 text-sm',
   };

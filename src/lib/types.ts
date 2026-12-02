@@ -32,6 +32,7 @@ export type SelectMenuProps = {
   value: string;
   onSelect: (value: string) => void;
   ariaLabel: string;
+  surface?: ControlSurface;
   triggerClass?: string;
   disabled?: boolean;
   placeholder?: string;

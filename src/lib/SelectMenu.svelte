@@ -9,10 +9,18 @@
     value,
     onSelect,
     ariaLabel,
+    surface = 'page',
     triggerClass = '',
     disabled = false,
     placeholder,
   }: SelectMenuProps = $props();
+
+  const surfaces = {
+    page: 'bg-white dark:bg-neutral-900 dark:disabled:bg-neutral-900 dark:disabled:hover:bg-neutral-900',
+    raised:
+      'bg-white dark:bg-neutral-950 dark:disabled:bg-neutral-950 dark:disabled:hover:bg-neutral-950',
+    card: 'bg-white dark:bg-neutral-900 dark:disabled:bg-neutral-900 dark:disabled:hover:bg-neutral-900',
+  };
 
   let open = $state(false);
   const current = $derived(options.find((opt) => opt.value === value));
@@ -25,7 +33,9 @@
       type="button"
       {disabled}
       aria-label={ariaLabel}
-      class="flex min-h-11 items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-900 transition-colors hover:bg-neutral-50 focus-visible:border-(--color-brand) focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-(--color-brand) disabled:cursor-not-allowed disabled:bg-neutral-50 disabled:text-neutral-400 disabled:hover:bg-neutral-50 md:min-h-9 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:border-(--color-brand-light) dark:focus-visible:outline-(--color-brand-light) dark:disabled:bg-neutral-900 dark:disabled:text-neutral-600 dark:disabled:hover:bg-neutral-900 {triggerClass}"
+      class="flex min-h-11 items-center gap-2 rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-900 transition-colors hover:bg-neutral-50 focus-visible:border-(--color-brand) focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-(--color-brand) disabled:cursor-not-allowed disabled:bg-neutral-50 disabled:text-neutral-400 disabled:hover:bg-neutral-50 md:min-h-9 md:py-1.5 dark:border-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:border-(--color-brand-light) dark:focus-visible:outline-(--color-brand-light) dark:disabled:text-neutral-600 {surfaces[
+        surface
+      ]} {triggerClass}"
     >
       <span class="truncate"
         >{disabled ? (placeholder ?? '') : (current?.label ?? '')}</span
