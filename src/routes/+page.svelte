@@ -10,9 +10,12 @@
   import InputDemo from './InputDemo.svelte';
   import MenuDemo from './MenuDemo.svelte';
   import PaginationDemo from './PaginationDemo.svelte';
+  import ProgressBackLinkDemo from './ProgressBackLinkDemo.svelte';
   import SkeletonDemo from './SkeletonDemo.svelte';
   import TabsSwitchDemo from './TabsSwitchDemo.svelte';
   import ToastDemo from './ToastDemo.svelte';
+  import TooltipDisclosureDemo from './TooltipDisclosureDemo.svelte';
+  import TopMenuDemo from './TopMenuDemo.svelte';
 
   const colorTokens = [
     '--color-void',
@@ -165,6 +168,9 @@
           <MenuDemo />
           <PaginationDemo />
           <ToastDemo onToast={(kind) => showToast(mode.id === 'dark', kind)} />
+          <TopMenuDemo />
+          <TooltipDisclosureDemo />
+          <ProgressBackLinkDemo />
         </BitsConfig>
       </section>
     {/each}

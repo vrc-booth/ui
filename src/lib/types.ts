@@ -1,6 +1,7 @@
 import type { IconSearchOff } from '@tabler/icons-svelte';
 import type { Snippet } from 'svelte';
 import type {
+  HTMLAnchorAttributes,
   HTMLAttributes,
   HTMLInputAttributes,
   HTMLTextareaAttributes,
@@ -203,4 +204,61 @@ export type TextSkeletonProps = {
   width?: string;
   height?: string;
   class?: string;
+};
+
+export type TooltipProps = {
+  text: string;
+  children: Snippet<[{ props: Record<string, unknown> }]>;
+};
+
+export type DisclosureProps = {
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  disabled?: boolean;
+  trigger: Snippet<[{ open: boolean }]>;
+  triggerLabel?: string;
+  children: Snippet;
+  class?: string;
+  contentClass?: string;
+};
+
+export type NavigationProgressProps = {
+  pending: boolean;
+  label: string;
+};
+
+export type BackLinkProps = {
+  href: string;
+  label: string;
+  class?: string;
+};
+
+export type NavLinkProps = Omit<
+  HTMLAnchorAttributes,
+  'href' | 'class' | 'children' | 'aria-current'
+> & {
+  href: string;
+  current?: boolean;
+  surface?: 'page' | 'card';
+  class?: string;
+  children: Snippet;
+};
+
+export type TopMenuItem = {
+  key: string;
+  label: string;
+  href: string;
+  current: boolean;
+};
+
+export type TopMenuProps = {
+  open?: boolean;
+  brandHref: string;
+  brandLabel: string;
+  brandIcon?: string;
+  navLabel: string;
+  items: TopMenuItem[];
+  tools: Snippet;
+  mobileUser: Snippet;
+  mobileFooter: Snippet;
 };
