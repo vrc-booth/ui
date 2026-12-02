@@ -3,6 +3,7 @@
 
   let {
     variant,
+    tone = 'default',
     pressable = false,
     padding,
     as,
@@ -33,18 +34,40 @@
 
   const paddings = { none: '', sm: 'p-2', md: 'p-4', lg: 'p-5' };
 
+  const shapes = {
+    card: 'rounded-2xl',
+    tile: 'rounded-xl',
+    notice: 'rounded-xl',
+    outline: 'rounded-xl',
+  };
+
+  const dangerBorder = 'border border-red-200 dark:border-red-900/60';
+  const brandSurface =
+    'border border-(--color-brand)/40 bg-(--color-brand)/5 dark:border-(--color-brand-light)/40 dark:bg-(--color-brand-light)/10';
+  const brandHover =
+    'transition-colors hover:bg-(--color-brand)/10 dark:hover:bg-(--color-brand-light)/15';
+
   const key = $derived(
     pressable && (variant === 'card' || variant === 'tile')
       ? (`${variant}-pressable` as const)
       : variant,
   );
+  const look = $derived.by(() => {
+    if (tone === 'brand')
+      return `${shapes[variant]} ${brandSurface} ${pressable ? brandHover : ''}`;
+    if (tone === 'danger')
+      return variant === 'outline'
+        ? `${shapes.outline} ${dangerBorder}`
+        : `${looks[key]} ${dangerBorder}`;
+    return looks[key];
+  });
   const tag = $derived(as ?? (rest.href === undefined ? 'div' : 'a'));
 </script>
 
 <svelte:element
   this={tag}
   {...rest}
-  class="{looks[key]} {padding === undefined
+  class="{look} {padding === undefined
     ? defaultPaddings[key]
     : paddings[padding]} {className}"
 >

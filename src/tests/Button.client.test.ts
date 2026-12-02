@@ -133,4 +133,41 @@ describe('Button', () => {
     expect(link?.hasAttribute('disabled')).toBe(false);
     expect(target.querySelector('button')).toBeNull();
   });
+
+  it.each([
+    'primary',
+    'secondary',
+    'outline',
+    'text',
+    'danger',
+    'danger-outline',
+  ] as const)(
+    '작은 크기는 %s 변형에서도 작은 버튼 여백과 높이를 쓴다',
+    (variant) => {
+      const classes = classesOf(
+        render({ type: 'button', variant, size: 'small' }),
+      );
+
+      expect(classes).toEqual(
+        expect.arrayContaining([
+          'min-h-11',
+          'px-3',
+          'py-1.5',
+          'text-xs',
+          'md:min-h-8',
+        ]),
+      );
+      expect(classes).not.toContain('md:min-h-9');
+      expect(classes).not.toContain('text-sm');
+      expect(classes).not.toContain('px-4');
+    },
+  );
+
+  it('중립 바깥선의 기본 크기는 데스크톱 줄 높이를 지킨다', () => {
+    const classes = classesOf(render({ type: 'button', variant: 'outline' }));
+
+    expect(classes).toEqual(
+      expect.arrayContaining(['min-h-11', 'md:min-h-9', 'px-4', 'text-sm']),
+    );
+  });
 });

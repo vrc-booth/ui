@@ -49,11 +49,22 @@ export type PaginationProps = {
   };
   pendingPage?: number;
   disabled?: boolean;
+  variant?: 'default' | 'compact';
   onNavigate: (page: number) => void;
 };
 
+export type ToasterPosition =
+  | 'top-left'
+  | 'top-center'
+  | 'top-right'
+  | 'bottom-left'
+  | 'bottom-center'
+  | 'bottom-right';
+
 export type ToasterProps = {
   dark: boolean;
+  position?: ToasterPosition;
+  offset?: string | number;
 };
 
 export type ControlSurface = 'page' | 'raised' | 'card';
@@ -92,6 +103,7 @@ export type ButtonProps = PressableAttributes & {
 
 export type BlockProps = {
   variant: 'card' | 'tile' | 'notice' | 'outline';
+  tone?: 'default' | 'brand' | 'danger';
   pressable?: boolean;
   padding?: 'none' | 'sm' | 'md' | 'lg';
   as?: 'div' | 'section' | 'article' | 'li' | 'nav' | 'a';
@@ -254,6 +266,84 @@ export type TopMenuItem = {
   href: string;
   current: boolean;
 };
+
+export type ScoreStarsProps = {
+  score: number | null | undefined;
+  label: string;
+  countText?: string;
+  size?: 'sm' | 'md';
+  class?: string;
+};
+
+export type ScoreInputProps = {
+  score: number;
+  label: string;
+  valueText?: string;
+  clearLabel?: string;
+  disabled?: boolean;
+  size?: 'default' | 'compact';
+  onchange?: (score: number) => void;
+  class?: string;
+};
+
+type Dismissible =
+  | { ondismiss?: undefined; dismissLabel?: undefined }
+  | { ondismiss: () => void; dismissLabel: string };
+
+export type AlertProps = {
+  tone?: 'neutral' | 'warning' | 'success' | 'error';
+  variant?: 'inline' | 'box';
+  title?: string;
+  role?: 'status' | 'alert';
+  action?: Snippet;
+  children: Snippet;
+  class?: string;
+} & Dismissible;
+
+export type CheckboxProps = Omit<
+  HTMLInputAttributes,
+  'type' | 'checked' | 'class' | 'children' | 'onchange' | 'value'
+> & {
+  checked?: boolean;
+  onchange?: (checked: boolean) => void;
+  disabled?: boolean;
+  description?: string;
+  placement?: 'start' | 'end';
+  id?: string;
+  name?: string;
+  value?: string;
+  class?: string;
+  children: Snippet;
+};
+
+export type FormFieldCounter = {
+  current: number;
+  max: number;
+  label?: string;
+  id?: string;
+};
+
+export type FormFieldProps = {
+  label: string;
+  forId?: string;
+  help?: string;
+  helpId?: string;
+  error?: string;
+  errorId?: string;
+  counter?: FormFieldCounter;
+  required?: boolean;
+  class?: string;
+  children: Snippet;
+};
+
+export type SummaryPillProps = {
+  href?: string;
+  target?: string;
+  rel?: string;
+  onclick?: (event: MouseEvent) => void;
+  class?: string;
+  children: Snippet;
+} & Dismissible;
 
 export type TopMenuProps = {
   open?: boolean;

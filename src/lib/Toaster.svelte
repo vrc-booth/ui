@@ -2,10 +2,10 @@
   import { Toaster } from 'svelte-sonner';
   import type { ToasterProps } from './types.js';
 
-  let { dark }: ToasterProps = $props();
+  let { dark, position = 'bottom-right', offset }: ToasterProps = $props();
 </script>
 
-<Toaster theme={dark ? 'dark' : 'light'} />
+<Toaster theme={dark ? 'dark' : 'light'} {position} {offset} />
 
 <style>
   :global([data-sonner-toaster]) {

@@ -42,7 +42,7 @@
   const look: Record<ButtonVariant, string> = $derived({
     primary: 'bg-(--color-brand) font-semibold text-white',
     secondary: `${on.fill} aria-[current=true]:bg-(--color-brand) aria-[current=true]:text-white aria-[pressed=true]:bg-(--color-brand) aria-[pressed=true]:text-white`,
-    outline: 'border border-neutral-200 md:min-h-9 dark:border-neutral-700',
+    outline: 'border border-neutral-200 dark:border-neutral-700',
     text: 'font-medium',
     icon: 'min-w-11 text-neutral-500 dark:text-neutral-400',
     danger: 'bg-red-600 text-white',
@@ -53,7 +53,7 @@
   const padding: Record<ButtonVariant, string> = $derived({
     primary: 'px-4 py-2',
     secondary: on.fillPadding,
-    outline: 'px-4',
+    outline: 'px-4 md:min-h-9',
     text: 'px-3 py-1.5',
     icon: 'p-2.5',
     danger: 'px-4',
@@ -72,7 +72,7 @@
 
   const sizes = {
     wide: 'px-5 py-2.5 text-sm',
-    small: 'px-3 text-xs md:min-h-8',
+    small: 'px-3 py-1.5 text-xs md:min-h-8',
   };
 
   const isLink = $derived(rest.href !== undefined);
