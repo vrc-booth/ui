@@ -11,15 +11,14 @@
   }: TextareaProps = $props();
 
   const looks = {
-    form: 'px-4 py-2.5 placeholder:text-neutral-400',
-    outline:
-      'border border-neutral-200 bg-white p-2 text-sm placeholder:text-neutral-400 dark:border-neutral-700 dark:bg-neutral-900',
+    form: 'px-4 py-2.5',
+    outline: 'p-2 text-sm',
   };
 
-  const formSurfaces = {
-    page: 'bg-neutral-100 dark:bg-neutral-900',
-    raised: 'bg-neutral-100 dark:bg-neutral-800',
-    card: 'bg-neutral-100 dark:bg-neutral-800',
+  const surfaces = {
+    page: 'bg-white dark:bg-neutral-900',
+    raised: 'bg-white dark:bg-neutral-950',
+    card: 'bg-white dark:bg-neutral-900',
   };
 </script>
 
@@ -27,6 +26,7 @@
   {...rest}
   bind:this={ref}
   bind:value
-  class="rounded-lg {looks[variant]} {variant === 'form'
-    ? formSurfaces[surface]
-    : ''} {className}"></textarea>
+  class="rounded-lg border border-neutral-200 text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-(--color-brand) focus:outline-2 focus:-outline-offset-1 focus:outline-(--color-brand) dark:border-neutral-700 dark:text-neutral-100 dark:focus:border-(--color-brand-light) dark:focus:outline-(--color-brand-light) {looks[
+    variant
+  ]} {variant === 'form' ? surfaces[surface] : surfaces.page} {className}"
+></textarea>

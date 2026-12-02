@@ -51,7 +51,8 @@
     aria-labelledby={labelledBy}
     aria-describedby={describedBy}
     onchange={() => onchange?.(checked)}
-    class="size-4 shrink-0 accent-(--color-brand) {description === undefined
+    class="size-4 shrink-0 accent-(--color-brand) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-brand) dark:focus-visible:outline-(--color-brand-light) {description ===
+    undefined
       ? ''
       : 'mt-0.5'}"
   />

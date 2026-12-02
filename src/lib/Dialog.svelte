@@ -15,7 +15,7 @@
 
   const panelClass = {
     default:
-      'w-full max-w-sm overflow-auto rounded-xl px-4 py-3 dark:bg-neutral-900',
+      'w-[calc(100%-2rem)] max-w-sm overflow-auto rounded-xl px-4 py-3 dark:bg-neutral-900',
     wide: 'flex w-[calc(100%-2.5rem)] max-w-2xl flex-col overflow-hidden rounded-2xl p-4 dark:bg-(--color-surface)',
   };
 

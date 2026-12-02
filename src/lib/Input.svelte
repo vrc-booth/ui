@@ -11,17 +11,15 @@
   }: InputProps = $props();
 
   const looks = {
-    search:
-      'bg-neutral-100 px-3 py-2 text-sm placeholder:text-neutral-400 dark:bg-neutral-900',
-    form: 'px-4 py-2.5 placeholder:text-neutral-400',
-    'outline-small':
-      'border border-neutral-200 bg-white px-2 py-1.5 text-sm text-neutral-900 placeholder:text-neutral-400 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100',
+    search: 'px-3 py-2 text-sm',
+    form: 'px-4 py-2.5',
+    'outline-small': 'px-2.5 py-1.5 text-sm',
   };
 
-  const formSurfaces = {
-    page: 'bg-neutral-100 dark:bg-neutral-900',
-    raised: 'bg-neutral-100 dark:bg-neutral-800',
-    card: 'bg-neutral-100 dark:bg-neutral-800',
+  const surfaces = {
+    page: 'bg-white dark:bg-neutral-900',
+    raised: 'bg-white dark:bg-neutral-950',
+    card: 'bg-white dark:bg-neutral-900',
   };
 </script>
 
@@ -29,7 +27,7 @@
   {...rest}
   bind:this={ref}
   bind:value
-  class="min-h-11 rounded-lg {looks[variant]} {variant === 'form'
-    ? formSurfaces[surface]
-    : ''} {className}"
+  class="min-h-11 rounded-lg border border-neutral-200 text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-(--color-brand) focus:outline-2 focus:-outline-offset-1 focus:outline-(--color-brand) dark:border-neutral-700 dark:text-neutral-100 dark:focus:border-(--color-brand-light) dark:focus:outline-(--color-brand-light) {looks[
+    variant
+  ]} {variant === 'form' ? surfaces[surface] : surfaces.page} {className}"
 />

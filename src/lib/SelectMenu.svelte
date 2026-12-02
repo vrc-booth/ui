@@ -25,7 +25,7 @@
       type="button"
       {disabled}
       aria-label={ariaLabel}
-      class="flex min-h-11 items-center gap-2 rounded-lg bg-neutral-100 px-3 py-2 text-sm text-neutral-700 transition-colors hover:bg-neutral-200 disabled:cursor-not-allowed disabled:text-neutral-400 disabled:hover:bg-neutral-100 md:min-h-0 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:disabled:text-neutral-600 dark:disabled:hover:bg-neutral-900 {triggerClass}"
+      class="flex min-h-11 items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-900 transition-colors hover:bg-neutral-50 focus-visible:border-(--color-brand) focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-(--color-brand) disabled:cursor-not-allowed disabled:bg-neutral-50 disabled:text-neutral-400 disabled:hover:bg-neutral-50 md:min-h-9 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:border-(--color-brand-light) dark:focus-visible:outline-(--color-brand-light) dark:disabled:bg-neutral-900 dark:disabled:text-neutral-600 dark:disabled:hover:bg-neutral-900 {triggerClass}"
     >
       <span class="truncate"
         >{disabled ? (placeholder ?? '') : (current?.label ?? '')}</span

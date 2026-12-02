@@ -16,7 +16,7 @@
   aria-checked={checked}
   {disabled}
   onclick={() => onCheckedChange?.(!checked)}
-  class="flex min-h-11 items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-brand) disabled:opacity-50 {className}"
+  class="flex min-h-11 items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-brand) disabled:opacity-50 dark:focus-visible:outline-(--color-brand-light) {className}"
 >
   {@render children()}
   <span

@@ -86,7 +86,7 @@
 
   const classes = $derived(
     [
-      'inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg transition-colors',
+      'inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-brand) dark:focus-visible:outline-(--color-brand-light)',
       look[variant],
       size === 'default' ? `${padding[variant]} text-sm` : sizes[size],
       inert ? '' : hover[variant],
