@@ -7,7 +7,11 @@ document.body.append(target);
 let cleanup: (() => void) | undefined;
 const onretry = vi.fn();
 
-const render = (props: { variant?: 'inline' | 'block'; pending?: boolean }) => {
+const render = (props: {
+  variant?: 'inline' | 'block';
+  pending?: boolean;
+  surface?: 'page' | 'card';
+}) => {
   const component = mount(LoadError, {
     target,
     props: {
@@ -61,6 +65,17 @@ describe('불러오기 실패 안내', () => {
     expect(classes).toContain('bg-neutral-100');
     expect(classes).not.toContain('bg-(--color-brand)');
   });
+
+  it.each(['inline', 'block'] as const)(
+    '%s 를 카드 안에 두면 다시 시도가 카드 안 2차 채움이다',
+    (variant) => {
+      render({ variant, surface: 'card' });
+
+      const classes = retryButton()?.classList;
+      expect(classes).toContain('bg-neutral-200');
+      expect(classes).not.toContain('bg-neutral-100');
+    },
+  );
 
   it('재시도 중에는 두 변형 모두 버튼을 잠근다', () => {
     render({ variant: 'block', pending: true });

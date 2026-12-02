@@ -20,6 +20,10 @@ const render = (props: Omit<ButtonProps, 'children'>) => {
 const hoverClasses = (element: Element | null) =>
   [...(element?.classList ?? [])].filter((name) => name.includes('hover:'));
 
+const classesOf = (target: HTMLElement) => [
+  ...(target.querySelector('button')?.classList ?? []),
+];
+
 afterEach(() => {
   cleanup?.();
   cleanup = undefined;
@@ -54,6 +58,11 @@ describe('Button', () => {
     ['진행 중', { pending: true }],
     ['aria-disabled', { 'aria-disabled': true }],
     ['선택한 채로 비활성', { disabled: true, 'aria-pressed': true }],
+    ['카드 안 비활성', { disabled: true, surface: 'card' }],
+    [
+      '카드 안 아이콘 비활성',
+      { disabled: true, variant: 'icon', surface: 'card' },
+    ],
   ] as const)('%s 버튼은 포인터를 올려도 모양이 바뀌지 않는다', (_, state) => {
     const target = render({ type: 'button', ...state });
 
@@ -69,6 +78,51 @@ describe('Button', () => {
     const classes = pending.querySelector('button')?.classList;
     expect(classes).toContain('cursor-wait');
     expect(classes).not.toContain('opacity-50');
+  });
+
+  it.each([
+    [
+      'page',
+      ['bg-neutral-100', 'dark:bg-neutral-900', 'px-3', 'py-2'],
+      ['hover:bg-neutral-200', 'dark:hover:bg-neutral-800'],
+    ],
+    [
+      'raised',
+      ['bg-neutral-100', 'dark:bg-neutral-800', 'px-4'],
+      ['hover:bg-neutral-200', 'dark:hover:bg-neutral-700'],
+    ],
+    [
+      'card',
+      ['bg-neutral-200', 'dark:bg-neutral-800', 'px-4'],
+      ['hover:bg-neutral-300', 'dark:hover:bg-neutral-700'],
+    ],
+  ] as const)(
+    '2차 버튼은 %s 표면에 맞춘 채움과 올림을 쓴다',
+    (surface, fill, raise) => {
+      const classes = classesOf(render({ type: 'button', surface }));
+
+      expect(classes).toEqual(expect.arrayContaining([...fill, ...raise]));
+    },
+  );
+
+  it('카드 안 2차 버튼은 카드 바탕에 묻히는 neutral-100 을 쓰지 않는다', () => {
+    const classes = classesOf(render({ type: 'button', surface: 'card' }));
+
+    expect(classes).not.toContain('bg-neutral-100');
+    expect(classes).not.toContain('hover:bg-neutral-200');
+  });
+
+  it.each([
+    ['page', ['hover:bg-neutral-100', 'dark:hover:bg-neutral-900']],
+    ['raised', ['hover:bg-neutral-100', 'dark:hover:bg-neutral-800']],
+    ['card', ['hover:bg-neutral-200', 'dark:hover:bg-neutral-800']],
+  ] as const)('아이콘 버튼은 %s 표면에 맞춘 올림을 쓴다', (surface, raise) => {
+    const classes = classesOf(
+      render({ type: 'button', variant: 'icon', surface, 'aria-label': 'x' }),
+    );
+
+    expect(classes).toEqual(expect.arrayContaining([...raise]));
+    expect(classes).not.toContain('bg-neutral-100');
   });
 
   it('주소를 넘기면 링크로 그리고 잠그지 않는다', () => {

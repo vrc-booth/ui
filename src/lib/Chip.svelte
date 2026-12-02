@@ -4,6 +4,7 @@
 
   let {
     variant,
+    surface = 'default',
     class: className = '',
     children,
     ...rest
@@ -16,10 +17,17 @@
       'inline-flex items-center gap-1 rounded-full bg-(--color-brand) py-1 pr-2 pl-2.5 text-xs text-white transition-colors hover:bg-(--color-brand-deep)',
     tag: 'inline-flex items-center rounded-full border border-neutral-200 bg-white px-2.5 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-(--color-brand) hover:text-(--color-brand) dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-(--color-brand-light) dark:hover:text-(--color-brand-light)',
     subject:
-      'inline-flex items-center gap-1.5 rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 transition-colors hover:text-(--color-brand) dark:bg-neutral-800 dark:text-neutral-300 dark:hover:text-(--color-brand-light)',
+      'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-neutral-700 transition-colors hover:text-(--color-brand) dark:bg-neutral-800 dark:text-neutral-300 dark:hover:text-(--color-brand-light)',
   };
 
-  const classes = $derived(`${looks[variant]} ${className}`);
+  const subjectSurfaces = {
+    default: 'bg-neutral-100',
+    tile: 'bg-white',
+  };
+
+  const classes = $derived(
+    `${looks[variant]} ${variant === 'subject' ? subjectSurfaces[surface] : ''} ${className}`,
+  );
 </script>
 
 {#snippet content()}

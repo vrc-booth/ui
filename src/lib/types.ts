@@ -55,10 +55,11 @@ export type ToasterProps = {
   dark: boolean;
 };
 
+export type ControlSurface = 'page' | 'raised' | 'card';
+
 export type ButtonVariant =
   | 'primary'
   | 'secondary'
-  | 'secondary-raised'
   | 'outline'
   | 'text'
   | 'icon'
@@ -81,7 +82,7 @@ type PressableAttributes = Omit<
 export type ButtonProps = PressableAttributes & {
   variant?: ButtonVariant;
   size?: 'default' | 'wide' | 'small';
-  surface?: 'page' | 'card';
+  surface?: ControlSurface;
   pending?: boolean;
   disabled?: boolean;
   class?: string;
@@ -103,7 +104,7 @@ export type BlockProps = {
 
 export type InputProps = {
   variant: 'search' | 'form' | 'outline-small';
-  surface?: 'page' | 'raised';
+  surface?: ControlSurface;
   value?: string | number | null;
   ref?: HTMLInputElement;
   class?: string;
@@ -111,29 +112,37 @@ export type InputProps = {
 
 export type TextareaProps = {
   variant: 'form' | 'outline';
-  surface?: 'page' | 'raised';
+  surface?: ControlSurface;
   value?: string | null;
   ref?: HTMLTextAreaElement;
   class?: string;
 } & Omit<HTMLTextareaAttributes, 'value' | 'class'>;
 
 export type ChipProps = PressableAttributes & {
-  variant: 'filter' | 'active' | 'tag' | 'subject';
   class?: string;
   children: Snippet;
-};
+} & (
+    | { variant: 'filter' | 'active' | 'tag'; surface?: never }
+    | { variant: 'subject'; surface?: 'default' | 'tile' }
+  );
 
 export type BadgeProps = Omit<
   HTMLAttributes<HTMLSpanElement>,
   'class' | 'children'
 > & { class?: string } & (
     | {
-        variant: 'count' | 'info' | 'sale' | 'lang';
+        variant: 'count' | 'info' | 'sale' | 'lang' | 'brand';
         tone?: never;
+        surface?: never;
         children: Snippet;
       }
-    | { variant: 'status'; tone: 'red' | 'amber'; children: Snippet }
-    | { variant: 'dot'; tone?: never; children?: never }
+    | {
+        variant: 'status';
+        tone: 'red' | 'amber';
+        surface?: 'default' | 'image';
+        children: Snippet;
+      }
+    | { variant: 'dot'; tone?: never; surface?: never; children?: never }
   );
 
 export type TabItem = { key: string; label: string } & (
@@ -169,6 +178,7 @@ export type LoadErrorProps = {
   pending: boolean;
   onretry: () => void;
   variant?: 'inline' | 'block';
+  surface?: 'page' | 'card';
 };
 
 export type LoadingLabels = { loading: string; slow: string };

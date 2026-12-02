@@ -9,12 +9,15 @@
     pending,
     onretry,
     variant = 'inline',
+    surface = 'page',
   }: LoadErrorProps = $props();
 </script>
 
 {#if variant === 'block'}
   <EmptyState tone="error" icon={IconAlertCircle} title={labels.message}>
-    <Button type="button" {pending} onclick={onretry}>{labels.retry}</Button>
+    <Button type="button" {surface} {pending} onclick={onretry}
+      >{labels.retry}</Button
+    >
   </EmptyState>
 {:else}
   <div
@@ -23,7 +26,7 @@
   >
     <IconAlertCircle class="size-4 shrink-0 text-red-500" aria-hidden="true" />
     <span>{labels.message}</span>
-    <Button type="button" size="small" {pending} onclick={onretry}
+    <Button type="button" size="small" {surface} {pending} onclick={onretry}
       >{labels.retry}</Button
     >
   </div>

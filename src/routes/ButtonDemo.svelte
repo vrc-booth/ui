@@ -6,7 +6,6 @@
   const variants: { variant: ButtonVariant; label: string }[] = [
     { variant: 'primary', label: '1차' },
     { variant: 'secondary', label: '2차' },
-    { variant: 'secondary-raised', label: '2차(띄운 표면 위)' },
     { variant: 'outline', label: '중립 바깥선' },
     { variant: 'text', label: '글자' },
     { variant: 'danger', label: '위험 채움' },
@@ -58,6 +57,23 @@
       >선택한 채로 진행 중</Button
     >
   </div>
+  <div
+    class="flex flex-col gap-2 rounded-xl border border-neutral-200 bg-white p-4 sm:flex-row sm:items-center dark:border-neutral-800 dark:bg-neutral-900"
+  >
+    <Button type="button" surface="raised">2차(띄운 표면 위)</Button>
+    <Button
+      type="button"
+      variant="icon"
+      surface="raised"
+      aria-label="띄운 표면 위 아이콘"
+    >
+      <IconX class="size-5" />
+    </Button>
+  </div>
+  <Block variant="card" class="flex flex-col gap-2 sm:flex-row sm:items-center">
+    <Button type="button" surface="card">2차(카드 안)</Button>
+    <Button type="button" surface="card" disabled>2차(카드 안) 비활성</Button>
+  </Block>
   <div class="flex items-center gap-2">
     <Button type="button" variant="icon" aria-label="페이지 위 아이콘">
       <IconX class="size-5" />

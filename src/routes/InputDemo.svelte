@@ -18,14 +18,22 @@
     폼 입력(페이지 위)
     <Input variant="form" placeholder="사용자 이름" />
   </label>
+  <div
+    class="flex flex-col gap-3 rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900"
+  >
+    <label class="flex flex-col gap-1 text-sm">
+      폼 입력(띄운 표면 위)
+      <Input variant="form" surface="raised" placeholder="컬렉션 이름" />
+    </label>
+  </div>
   <Block variant="card" class="flex flex-col gap-3">
     <label class="flex flex-col gap-1 text-sm">
       폼 입력(카드 안)
-      <Input variant="form" surface="raised" placeholder="사용자 이름" />
+      <Input variant="form" surface="card" placeholder="사용자 이름" />
     </label>
     <label class="flex flex-col gap-1 text-sm">
       폼 여러 줄(카드 안)
-      <Textarea variant="form" surface="raised" rows={2} />
+      <Textarea variant="form" surface="card" rows={2} />
     </label>
   </Block>
   <div class="flex items-center gap-2">

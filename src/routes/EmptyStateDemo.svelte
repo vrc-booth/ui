@@ -1,6 +1,6 @@
 <script lang="ts">
   import { IconSearchOff } from '@tabler/icons-svelte';
-  import { Button, EmptyState, LoadError } from '../lib/index.js';
+  import { Block, Button, EmptyState, LoadError } from '../lib/index.js';
 
   const labels = { message: '목록을 불러오지 못했습니다.', retry: '다시 시도' };
 
@@ -24,4 +24,7 @@
   </EmptyState>
   <LoadError variant="block" {labels} {pending} onretry={retry} />
   <LoadError {labels} {pending} onretry={retry} />
+  <Block variant="card" padding="lg">
+    <LoadError {labels} {pending} onretry={retry} surface="card" />
+  </Block>
 </div>
