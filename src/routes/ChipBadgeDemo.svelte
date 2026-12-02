@@ -29,6 +29,7 @@
     >
     <Chip variant="tag" href="#chips">태그 칩</Chip>
     <Chip variant="subject" href="#chips">대상 칩</Chip>
+    <Chip variant="filter" type="button" disabled>비활성 칩</Chip>
   </div>
   <Block variant="tile" class="flex flex-wrap items-center gap-1.5">
     <Chip variant="subject" surface="tile" href="#chips"
@@ -40,6 +41,7 @@
     <Badge variant="info">정보 배지</Badge>
     <Badge variant="status" tone="red">성인</Badge>
     <Badge variant="status" tone="amber">판매 종료 임박</Badge>
+    <Badge variant="status" tone="green">추가됨</Badge>
     <Badge variant="sale">-30%</Badge>
     <Badge variant="lang">ko</Badge>
     <Badge variant="brand">인증 상점</Badge>

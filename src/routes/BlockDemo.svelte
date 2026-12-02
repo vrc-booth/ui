@@ -17,5 +17,16 @@
     <Block variant="notice" class="text-xs">안내 띠</Block>
     <Block variant="outline">테두리 상자</Block>
     <Block variant="card" padding="sm">카드(p-2)</Block>
+    <Block variant="card" padding="md">카드(p-4)</Block>
+    <Block variant="card" tone="brand">브랜드 톤 카드</Block>
+    <Block
+      variant="card"
+      tone="brand"
+      pressable
+      href="#blocks"
+      class="block p-4">누르는 브랜드 톤 카드</Block
+    >
+    <Block variant="outline" tone="danger" padding="md">위험 구역</Block>
+    <Block variant="card" tone="danger">위험 톤 카드</Block>
   </div>
 </div>

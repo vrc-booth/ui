@@ -10,6 +10,7 @@
   };
 
   let page = $state(1);
+  let compactPage = $state(1);
   let pendingPage = $state<number | undefined>(undefined);
   let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -38,6 +39,16 @@
       {labels}
       {pendingPage}
       onNavigate={navigate}
+    />
+  </section>
+  <section aria-label="좁은 쪽 이동">
+    <h4 class="text-sm text-neutral-500 dark:text-neutral-400">좁은 쪽 이동</h4>
+    <Pagination
+      variant="compact"
+      page={compactPage}
+      maxPage={10}
+      {labels}
+      onNavigate={(target) => (compactPage = target)}
     />
   </section>
   {#each fixed as example (example.name)}

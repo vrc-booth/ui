@@ -1,6 +1,11 @@
 <script lang="ts">
+  import type { ToasterPosition } from '../lib/index.js';
+
   type Props = {
-    onToast: (kind: 'success' | 'error' | 'info') => void;
+    onToast: (
+      kind: 'success' | 'error' | 'info',
+      position?: ToasterPosition,
+    ) => void;
   };
 
   let { onToast }: Props = $props();
@@ -24,5 +29,12 @@
         {label}
       </button>
     {/each}
+    <button
+      type="button"
+      onclick={() => onToast('info', 'top-center')}
+      class="min-h-11 rounded-lg bg-neutral-100 px-3 py-2 text-sm text-neutral-700 transition-colors hover:bg-neutral-200 md:min-h-9 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800"
+    >
+      위 가운데 알림
+    </button>
   </div>
 </div>

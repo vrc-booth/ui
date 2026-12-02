@@ -4,6 +4,18 @@
   let tab = $state('product');
   let on = $state(false);
 
+  const wideTabs = [
+    '프로필',
+    '리뷰',
+    '댓글',
+    '컬렉션',
+    '메모',
+    '아바타',
+    '알림',
+    '세션',
+    '남용 기록',
+  ].map((label) => ({ key: label, label, href: '#tabs' }));
+
   const items = $derived(
     [
       { key: 'product', label: '상품 리뷰' },
@@ -16,6 +28,9 @@
 <div class="flex flex-col gap-3">
   <h3 class="text-base font-semibold">탭과 스위치</h3>
   <Tabs {items} current={tab} />
+  <section aria-label="줄바꿈 탭">
+    <Tabs items={wideTabs} current="리뷰" />
+  </section>
   <Switch
     checked={on}
     onCheckedChange={(next) => (on = next)}

@@ -1,16 +1,20 @@
 <script lang="ts">
   import { BitsConfig } from 'bits-ui';
   import { toast } from 'svelte-sonner';
-  import { Toaster } from '../lib/index.js';
+  import { Toaster, type ToasterPosition } from '../lib/index.js';
+  import AlertDemo from './AlertDemo.svelte';
   import BlockDemo from './BlockDemo.svelte';
   import ButtonDemo from './ButtonDemo.svelte';
   import ChipBadgeDemo from './ChipBadgeDemo.svelte';
   import DialogDemo from './DialogDemo.svelte';
   import EmptyStateDemo from './EmptyStateDemo.svelte';
+  import ExtensionDemo from './ExtensionDemo.svelte';
+  import FormDemo from './FormDemo.svelte';
   import InputDemo from './InputDemo.svelte';
   import MenuDemo from './MenuDemo.svelte';
   import PaginationDemo from './PaginationDemo.svelte';
   import ProgressBackLinkDemo from './ProgressBackLinkDemo.svelte';
+  import ScoreDemo from './ScoreDemo.svelte';
   import SkeletonDemo from './SkeletonDemo.svelte';
   import TabsSwitchDemo from './TabsSwitchDemo.svelte';
   import ToastDemo from './ToastDemo.svelte';
@@ -64,9 +68,15 @@
 
   let panels = $state<Record<string, HTMLElement>>({});
   let toastDark = $state(false);
+  let toastPosition = $state<ToasterPosition>('bottom-right');
 
-  const showToast = (dark: boolean, kind: keyof typeof toastMessages) => {
+  const showToast = (
+    dark: boolean,
+    kind: keyof typeof toastMessages,
+    position: ToasterPosition = 'bottom-right',
+  ) => {
     toastDark = dark;
+    toastPosition = position;
     toast[kind](toastMessages[kind]);
   };
 </script>
@@ -158,7 +168,10 @@
         <BlockDemo />
         <ButtonDemo />
         <InputDemo />
+        <FormDemo />
         <ChipBadgeDemo />
+        <ScoreDemo />
+        <AlertDemo />
         <TabsSwitchDemo />
         <EmptyStateDemo />
         <SkeletonDemo />
@@ -167,14 +180,19 @@
           <DialogDemo />
           <MenuDemo />
           <PaginationDemo />
-          <ToastDemo onToast={(kind) => showToast(mode.id === 'dark', kind)} />
+          <ToastDemo
+            onToast={(kind, position) =>
+              showToast(mode.id === 'dark', kind, position)}
+          />
           <TopMenuDemo />
           <TooltipDisclosureDemo />
           <ProgressBackLinkDemo />
         </BitsConfig>
+
+        <ExtensionDemo />
       </section>
     {/each}
   </div>
 </main>
 
-<Toaster dark={toastDark} />
+<Toaster dark={toastDark} position={toastPosition} />
