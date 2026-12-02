@@ -8,10 +8,12 @@
     { tone: 'error', inline: '줄 안 오류', box: '오류 상자' },
   ] as const;
 
+  const uid = $props.id();
+  let successShown = $state(true);
   let secretShown = $state(true);
 </script>
 
-<div class="flex flex-col gap-3">
+<div id="{uid}-alerts" class="flex flex-col gap-3">
   <h3 class="text-base font-semibold">알림 상자</h3>
   {#each tones as { tone, inline } (tone)}
     <Alert {tone}>{inline}</Alert>
@@ -19,16 +21,26 @@
   {#each tones as { tone, box } (tone)}
     <Alert {tone} variant="box" title="{box} 제목">{box} 본문</Alert>
   {/each}
-  <Alert tone="success" dismissLabel="성공 닫기" ondismiss={() => undefined}>
-    {#snippet action()}
-      <a
-        href="#alerts"
-        class="font-medium text-green-800 underline underline-offset-2 dark:text-green-300"
-        >보기</a
-      >
-    {/snippet}
-    행동과 닫기가 있는 줄 안 성공
-  </Alert>
+  {#if successShown}
+    <Alert
+      tone="success"
+      dismissLabel="성공 닫기"
+      ondismiss={() => (successShown = false)}
+    >
+      {#snippet action()}
+        <a
+          href="#{uid}-alerts"
+          class="font-medium text-green-800 underline underline-offset-2 dark:text-green-300"
+          >보기</a
+        >
+      {/snippet}
+      행동과 닫기가 있는 줄 안 성공
+    </Alert>
+  {:else}
+    <Button type="button" class="w-fit" onclick={() => (successShown = true)}
+      >성공 다시 보이기</Button
+    >
+  {/if}
   {#if secretShown}
     <Alert
       tone="warning"

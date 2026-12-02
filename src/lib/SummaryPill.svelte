@@ -15,7 +15,7 @@
 
   const focusRing =
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-brand) dark:focus-visible:outline-(--color-brand-light)';
-  const primary = `inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-medium transition-colors hover:bg-neutral-100 hover:text-(--color-brand) dark:hover:bg-neutral-800 dark:hover:text-(--color-brand-light) ${focusRing}`;
+  const primary = `inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-medium transition-colors hover:bg-neutral-100 hover:text-(--color-brand-deep) dark:hover:bg-neutral-800 dark:hover:text-(--color-brand-light) ${focusRing}`;
 </script>
 
 <div

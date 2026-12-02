@@ -6,9 +6,18 @@
     description?: string;
     placement?: 'start' | 'end';
     onchange?: (checked: boolean) => void;
+    ariaLabel?: string;
+    ariaDescribedby?: string;
   };
 
-  let { disabled, description, placement, onchange }: Props = $props();
+  let {
+    disabled,
+    description,
+    placement,
+    onchange,
+    ariaLabel,
+    ariaDescribedby,
+  }: Props = $props();
   let checked = $state(false);
 </script>
 
@@ -18,6 +27,8 @@
   {description}
   {placement}
   {onchange}
+  aria-label={ariaLabel}
+  aria-describedby={ariaDescribedby}
   name="anonymous"
   value="yes"
 >

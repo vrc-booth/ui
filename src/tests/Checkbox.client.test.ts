@@ -9,6 +9,8 @@ const render = (props: {
   description?: string;
   placement?: 'start' | 'end';
   onchange?: (checked: boolean) => void;
+  ariaLabel?: string;
+  ariaDescribedby?: string;
 }) => {
   const target = document.createElement('div');
   document.body.append(target);
@@ -81,6 +83,20 @@ describe('Checkbox', () => {
 
     expect(input.hasAttribute('aria-labelledby')).toBe(false);
     expect(input.hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('호출부의 aria-describedby 와 aria-label 을 덮어쓰지 않는다', () => {
+    const { input } = render({
+      description: 'Hides your name',
+      ariaLabel: 'Custom checkbox',
+      ariaDescribedby: 'external-error',
+    });
+
+    expect(input.getAttribute('aria-label')).toBe('Custom checkbox');
+    expect(input.hasAttribute('aria-labelledby')).toBe(false);
+    const ids = (input.getAttribute('aria-describedby') ?? '').split(' ');
+    expect(ids[0]).toBe('external-error');
+    expect(ids).toHaveLength(2);
   });
 
   it.each([

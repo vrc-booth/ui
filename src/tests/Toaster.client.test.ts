@@ -49,5 +49,18 @@ describe('Toaster', () => {
     expect(list.dataset.xPosition).toBe('center');
     expect(list.dataset.sonnerTheme).toBe('dark');
     expect(list.style.getPropertyValue('--offset-top')).toBe('12px');
+    expect(list.style.getPropertyValue('--mobile-offset-top')).toBe('12px');
+  });
+
+  it('mobileOffset 을 따로 넘기면 600px 이하 여백에 그 값을 쓴다', async () => {
+    const list = await render({
+      dark: false,
+      position: 'top-center',
+      offset: 12,
+      mobileOffset: 20,
+    });
+
+    expect(list.style.getPropertyValue('--offset-top')).toBe('12px');
+    expect(list.style.getPropertyValue('--mobile-offset-top')).toBe('20px');
   });
 });

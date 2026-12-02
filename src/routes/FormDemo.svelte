@@ -8,6 +8,7 @@
   let alerts = $state(true);
   let body = $state('글자 수를 세는 여러 줄 입력');
   let name = $state('');
+  const bodyOver = $derived(body.length > max);
 </script>
 
 <div class="flex flex-col gap-3">
@@ -45,7 +46,7 @@
     forId="{uid}-body"
     help="{max}자까지 씁니다."
     helpId="{uid}-body-help"
-    error={body.length > max ? '글자 수가 너무 많습니다.' : undefined}
+    error={bodyOver ? '글자 수가 너무 많습니다.' : undefined}
     errorId="{uid}-body-error"
     counter={{
       current: body.length,
@@ -59,7 +60,10 @@
       variant="outline"
       bind:value={body}
       rows={2}
-      aria-describedby="{uid}-body-help {uid}-body-count"
+      aria-invalid={bodyOver ? 'true' : undefined}
+      aria-describedby={bodyOver
+        ? `${uid}-body-help ${uid}-body-count ${uid}-body-error`
+        : `${uid}-body-help ${uid}-body-count`}
     />
   </FormField>
 </div>

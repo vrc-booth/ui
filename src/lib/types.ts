@@ -65,6 +65,7 @@ export type ToasterProps = {
   dark: boolean;
   position?: ToasterPosition;
   offset?: string | number;
+  mobileOffset?: string | number;
 };
 
 export type ControlSurface = 'page' | 'raised' | 'card';
@@ -337,13 +338,23 @@ export type FormFieldProps = {
 };
 
 export type SummaryPillProps = {
-  href?: string;
-  target?: string;
-  rel?: string;
-  onclick?: (event: MouseEvent) => void;
   class?: string;
   children: Snippet;
-} & Dismissible;
+} & (
+  | {
+      href: string;
+      target?: string;
+      rel?: string;
+      onclick?: (event: MouseEvent) => void;
+    }
+  | {
+      href?: undefined;
+      target?: never;
+      rel?: never;
+      onclick: (event: MouseEvent) => void;
+    }
+) &
+  Dismissible;
 
 export type TopMenuProps = {
   open?: boolean;

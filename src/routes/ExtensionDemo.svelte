@@ -37,7 +37,7 @@
 
 <section aria-label="확장 프로그램 조합 미리보기" class="flex flex-col gap-3">
   <h3 class="text-base font-semibold">확장 프로그램 조합 미리보기 (360px)</h3>
-  <div class="flex min-h-11 items-center">
+  <div class="flex min-h-11 flex-wrap items-center gap-2">
     {#if pillShown}
       <SummaryPill
         onclick={() => (panelOpened = true)}
@@ -55,8 +55,10 @@
         onclick={() => (pillShown = true)}>요약 다시 보이기</Button
       >
     {/if}
+    <SummaryPill href="#{uid}-panel">리뷰 패널 링크</SummaryPill>
   </div>
   <div
+    id="{uid}-panel"
     class="flex w-full max-w-90 flex-col gap-3 rounded-xl border border-neutral-200 bg-white p-3 dark:border-neutral-800 dark:bg-neutral-950"
   >
     {#if panelOpened}
@@ -79,8 +81,7 @@
       <p class="text-sm leading-relaxed">{body}</p>
       <div class="flex gap-2">
         <Button type="button" size="small" surface="card">수정</Button>
-        <Button type="button" size="small" variant="danger-outline">삭제</Button
-        >
+        <Button type="button" size="small" variant="danger">삭제</Button>
       </div>
     </Block>
     <Block variant="card" class="flex flex-col gap-3">

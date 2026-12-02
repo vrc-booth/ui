@@ -16,6 +16,21 @@
   const labelId = `${uid}-label`;
   const descriptionId = `${uid}-description`;
 
+  const labelledBy = $derived(
+    rest['aria-labelledby'] ??
+      (rest['aria-label'] !== undefined || description === undefined
+        ? undefined
+        : labelId),
+  );
+  const describedBy = $derived(
+    [
+      rest['aria-describedby'],
+      description === undefined ? undefined : descriptionId,
+    ]
+      .filter(Boolean)
+      .join(' ') || undefined,
+  );
+
   const layout = $derived(
     [
       'flex min-h-11 text-sm',
@@ -33,11 +48,8 @@
     type="checkbox"
     bind:checked
     {disabled}
-    aria-labelledby={rest['aria-labelledby'] ??
-      (description === undefined ? undefined : labelId)}
-    aria-describedby={description === undefined
-      ? rest['aria-describedby']
-      : descriptionId}
+    aria-labelledby={labelledBy}
+    aria-describedby={describedBy}
     onchange={() => onchange?.(checked)}
     class="size-4 shrink-0 accent-(--color-brand) {description === undefined
       ? ''

@@ -19,7 +19,12 @@
 
   const looks = {
     default: { star: 'size-6', button: 'p-1.5', value: 'text-sm' },
-    compact: { star: 'size-5', button: 'p-1', value: 'text-xs' },
+    compact: {
+      star: 'size-5',
+      button:
+        'inline-flex min-h-11 min-w-11 items-center justify-center md:min-h-0 md:min-w-0 md:p-1',
+      value: 'text-xs',
+    },
   };
 
   const look = $derived(looks[size]);
