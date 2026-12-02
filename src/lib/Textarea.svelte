@@ -19,7 +19,7 @@
   const formSurfaces = {
     page: 'bg-neutral-100 dark:bg-neutral-900',
     raised: 'bg-neutral-100 dark:bg-neutral-800',
-    card: 'border border-neutral-200 bg-white dark:border-transparent dark:bg-neutral-800',
+    card: 'bg-neutral-100 dark:bg-neutral-800',
   };
 </script>
 

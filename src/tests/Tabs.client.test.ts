@@ -55,5 +55,21 @@ describe('Tabs', () => {
       [...root.querySelectorAll('a')].map((a) => a.getAttribute('href')),
     ).toEqual(['/reviews', '/reviews/mine']);
     expect(currentLabels(root)).toEqual(['All']);
+    expect(root.firstElementChild?.classList).not.toContain('flex-wrap');
+  });
+
+  it('호출부가 class 를 넘기면 틀에 붙인다', () => {
+    const root = target();
+    const mounted = mount(Tabs, {
+      target: root,
+      props: {
+        current: 'all',
+        class: 'flex-wrap',
+        items: [{ key: 'all', label: 'All', href: '/reviews' }],
+      },
+    });
+    cleanup = () => unmount(mounted);
+
+    expect(root.firstElementChild?.classList).toContain('flex-wrap');
   });
 });

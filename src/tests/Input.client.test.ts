@@ -45,25 +45,34 @@ describe.each([
   it.each([
     ['page', ['bg-neutral-100', 'dark:bg-neutral-900']],
     ['raised', ['bg-neutral-100', 'dark:bg-neutral-800']],
+    ['card', ['bg-neutral-100', 'dark:bg-neutral-800']],
   ] as const)('%s 표면 위는 테두리 없이 채운다', (surface, look) => {
     const classes = render(surface);
 
     expect(classes).toEqual(expect.arrayContaining([...look]));
     expect(classes).not.toContain('border');
   });
+});
 
-  it('카드 안은 흰 바탕과 테두리로 카드와 나뉘고 다크에서는 채운다', () => {
-    const classes = render('card');
+describe('Input outline-small', () => {
+  it('기본 포커스 테두리를 강제하지 않고 바깥선만 그린다', () => {
+    const host = target();
+    const mounted = mount(Input, {
+      target: host,
+      props: { variant: 'outline-small' },
+    });
+    cleanup = () => unmount(mounted);
+    const classes = [...(host.querySelector('input')?.classList ?? [])];
 
     expect(classes).toEqual(
       expect.arrayContaining([
         'border',
         'border-neutral-200',
         'bg-white',
-        'dark:border-transparent',
-        'dark:bg-neutral-800',
+        'dark:border-neutral-700',
+        'dark:bg-neutral-900',
       ]),
     );
-    expect(classes).not.toContain('bg-neutral-100');
+    expect(classes).not.toContain('focus:border-(--color-brand)');
   });
 });

@@ -171,6 +171,7 @@ export type TabItem = { key: string; label: string } & (
 export type TabsProps = {
   items: TabItem[];
   current: string;
+  class?: string;
 };
 
 export type SwitchProps = {

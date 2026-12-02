@@ -29,7 +29,7 @@
   <h3 class="text-base font-semibold">탭과 스위치</h3>
   <Tabs {items} current={tab} />
   <section aria-label="줄바꿈 탭">
-    <Tabs items={wideTabs} current="리뷰" />
+    <Tabs items={wideTabs} current="리뷰" class="flex-wrap" />
   </section>
   <Switch
     checked={on}
