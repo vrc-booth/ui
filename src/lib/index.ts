@@ -47,7 +47,8 @@ export const Button: Component<ButtonProps> = ButtonComponent;
 export const Chip: Component<ChipProps> = ChipComponent;
 export const Dialog: Component<DialogProps> = DialogComponent;
 export const EmptyState: Component<EmptyStateProps> = EmptyStateComponent;
-export const Input: Component<InputProps> = InputComponent;
+export const Input: Component<InputProps, object, 'value' | 'ref'> =
+  InputComponent;
 export const ListSkeleton: Component<ListSkeletonProps> = ListSkeletonComponent;
 export const LoadError: Component<LoadErrorProps> = LoadErrorComponent;
 export const Menu: Component<MenuProps> = MenuComponent;
@@ -56,8 +57,9 @@ export const Pagination: Component<PaginationProps> = PaginationComponent;
 export const ProductGridSkeleton: Component<ProductGridSkeletonProps> =
   ProductGridSkeletonComponent;
 export const SelectMenu: Component<SelectMenuProps> = SelectMenuComponent;
-export const Switch: Component<SwitchProps> = SwitchComponent;
+export const Switch: Component<SwitchProps, object, ''> = SwitchComponent;
 export const Tabs: Component<TabsProps> = TabsComponent;
-export const Textarea: Component<TextareaProps> = TextareaComponent;
+export const Textarea: Component<TextareaProps, object, 'value' | 'ref'> =
+  TextareaComponent;
 export const TextSkeleton: Component<TextSkeletonProps> = TextSkeletonComponent;
 export const Toaster: Component<ToasterProps> = ToasterComponent;
