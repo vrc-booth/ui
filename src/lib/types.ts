@@ -120,6 +120,7 @@ export type TextareaProps = {
 } & Omit<HTMLTextareaAttributes, 'value' | 'class'>;
 
 export type ChipProps = PressableAttributes & {
+  disabled?: boolean;
   class?: string;
   children: Snippet;
 } & (

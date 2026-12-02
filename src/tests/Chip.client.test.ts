@@ -46,4 +46,19 @@ describe('Chip', () => {
     expect(chip?.tagName).toBe('A');
     expect(chip?.hasAttribute('surface')).toBe(false);
   });
+
+  it('비활성 필터 칩은 누름을 막고 흐리게 그리며 올림을 뺀다', () => {
+    const chip = render({
+      variant: 'filter',
+      type: 'button',
+      disabled: true,
+      'aria-pressed': true,
+    });
+
+    const classes = classesOf(chip);
+    expect((chip as HTMLButtonElement).disabled).toBe(true);
+    expect(classes).toContain('opacity-50');
+    expect(classes.filter((token) => token.includes('hover:'))).toEqual([]);
+    expect(chip?.getAttribute('aria-pressed')).toBe('true');
+  });
 });

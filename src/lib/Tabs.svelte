@@ -8,7 +8,7 @@
 </script>
 
 <div
-  class="mb-4 flex gap-1 border-b border-neutral-200 dark:border-neutral-800"
+  class="mb-4 flex flex-wrap gap-1 border-b border-neutral-200 dark:border-neutral-800"
 >
   {#each items as item (item.key)}
     {@const ariaCurrent = item.key === current ? 'page' : undefined}

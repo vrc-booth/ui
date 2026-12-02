@@ -5,6 +5,7 @@
   let {
     variant,
     surface = 'default',
+    disabled = false,
     class: className = '',
     children,
     ...rest
@@ -25,8 +26,17 @@
     tile: 'bg-white',
   };
 
+  const look = $derived(
+    disabled
+      ? `${looks[variant]
+          .split(' ')
+          .filter((token) => !token.includes('hover:'))
+          .join(' ')} opacity-50`
+      : looks[variant],
+  );
+
   const classes = $derived(
-    `${looks[variant]} ${variant === 'subject' ? subjectSurfaces[surface] : ''} ${className}`,
+    `${look} ${variant === 'subject' ? subjectSurfaces[surface] : ''} ${className}`,
   );
 </script>
 
@@ -39,5 +49,5 @@
 {#if rest.href !== undefined}
   <a {...rest} class={classes}>{@render content()}</a>
 {:else}
-  <button {...rest} class={classes}>{@render content()}</button>
+  <button {...rest} {disabled} class={classes}>{@render content()}</button>
 {/if}
