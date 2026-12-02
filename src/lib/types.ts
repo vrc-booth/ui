@@ -119,11 +119,14 @@ export type TextareaProps = {
   class?: string;
 } & Omit<HTMLTextareaAttributes, 'value' | 'class'>;
 
-export type ChipProps = PressableAttributes & {
-  disabled?: boolean;
+export type ChipProps = Omit<PressableAttributes, 'href'> & {
   class?: string;
   children: Snippet;
 } & (
+    | { href?: undefined; disabled?: boolean }
+    | { href: string; disabled?: never }
+  ) &
+  (
     | { variant: 'filter' | 'active' | 'tag'; surface?: never }
     | { variant: 'subject'; surface?: 'default' | 'tile' }
   );
@@ -140,7 +143,7 @@ export type BadgeProps = Omit<
       }
     | {
         variant: 'status';
-        tone: 'red' | 'amber';
+        tone: 'red' | 'amber' | 'green';
         surface?: 'default' | 'image';
         children: Snippet;
       }
