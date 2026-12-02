@@ -51,15 +51,21 @@ describe('NavLink', () => {
     expect(link.textContent?.trim()).toBe('Reviews');
   });
 
-  it('누름 최소 높이를 두고 카드 안에서는 올림과 현재 바탕을 카드 값으로 바꾼다', () => {
+  it('누름 최소 높이를 두고 표면에 맞는 올림과 현재 바탕을 쓴다', () => {
     const page = render({ href: '/a' });
     expect(page.classList).toContain('min-h-11');
     expect(page.classList).toContain('hover:bg-neutral-100');
-    expect(page.classList).toContain('dark:hover:bg-neutral-800');
+    expect(page.classList).toContain('dark:hover:bg-neutral-900');
+    cleanup?.();
+
+    const raised = render({ href: '/a', surface: 'raised' });
+    expect(raised.classList).toContain('hover:bg-neutral-100');
+    expect(raised.classList).toContain('dark:hover:bg-neutral-800');
     cleanup?.();
 
     const card = render({ href: '/a', surface: 'card', current: true });
     expect(card.classList).toContain('hover:bg-neutral-200');
+    expect(card.classList).toContain('dark:hover:bg-neutral-800');
     expect(card.classList).not.toContain('hover:bg-neutral-100');
     expect(card.classList).toContain('aria-[current=page]:bg-white');
   });

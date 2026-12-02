@@ -239,7 +239,7 @@ export type NavLinkProps = Omit<
 > & {
   href: string;
   current?: boolean;
-  surface?: 'page' | 'card';
+  surface?: ControlSurface;
   class?: string;
   children: Snippet;
 };

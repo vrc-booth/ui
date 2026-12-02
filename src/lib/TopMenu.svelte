@@ -25,7 +25,7 @@
   >
     <a
       href={brandHref}
-      class="flex min-w-0 items-center gap-2 rounded-full py-1.5 pr-3 pl-1.5 transition-opacity hover:opacity-80"
+      class="flex min-h-11 min-w-0 items-center gap-2 rounded-full py-1.5 pr-3 pl-1.5 transition-opacity hover:opacity-80"
     >
       {#if brandIcon}
         <img src={brandIcon} alt="" class="size-8 rounded-full" />
@@ -58,7 +58,7 @@
       <Disclosure
         bind:open
         triggerLabel={navLabel}
-        contentClass="absolute inset-x-0 top-full overflow-hidden rounded-b-xl border-t border-b border-neutral-200 bg-white px-3 py-2 dark:border-neutral-800 dark:bg-neutral-900"
+        contentClass="absolute inset-x-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto rounded-b-xl border-t border-b border-neutral-200 bg-white px-3 py-2 dark:border-neutral-800 dark:bg-neutral-900"
       >
         {#snippet trigger({ open })}
           {#if open}
@@ -70,7 +70,7 @@
 
         <nav aria-label={navLabel} class="-mx-1 flex flex-col gap-1">
           {#each items as item (item.key)}
-            <NavLink href={item.href} current={item.current}
+            <NavLink href={item.href} current={item.current} surface="raised"
               >{item.label}</NavLink
             >
           {/each}
