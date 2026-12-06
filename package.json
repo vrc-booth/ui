@@ -28,7 +28,7 @@
     "test": "vitest run",
     "check": "rm -rf .svelte-kit/.svelte-check && svelte-kit sync && svelte-check --tsgo --threshold error",
     "format": "oxfmt .",
-    "lint": "oxlint && oxlint --type-aware -A all -A correctness -D typescript/no-unnecessary-type-assertion -D typescript/no-unnecessary-boolean-literal-compare && oxfmt --check ."
+    "lint": "oxlint --report-unused-disable-directives-severity error && oxlint --type-aware -A all -A correctness -D typescript/no-unnecessary-type-assertion -D typescript/no-unnecessary-boolean-literal-compare && oxfmt --check ."
   },
   "dependencies": {
     "@tabler/icons-svelte": "3.46.0",
