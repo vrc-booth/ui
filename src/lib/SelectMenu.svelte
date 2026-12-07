@@ -24,6 +24,10 @@
 
   let open = $state(false);
   const current = $derived(options.find((opt) => opt.value === value));
+
+  $effect(() => {
+    if (disabled) open = false;
+  });
 </script>
 
 <Menu bind:open align="start" contentClass="p-1 min-w-[10rem]">
@@ -38,7 +42,9 @@
       ]} {triggerClass}"
     >
       <span class="truncate"
-        >{disabled ? (placeholder ?? '') : (current?.label ?? '')}</span
+        >{disabled
+          ? (placeholder ?? current?.label ?? '')
+          : (current?.label ?? placeholder ?? '')}</span
       >
       <IconChevronDown class="size-3.5 shrink-0 opacity-60" />
     </button>

@@ -93,15 +93,16 @@ type PressableAttributes = Omit<
   value?: string;
 };
 
-export type ButtonProps = PressableAttributes & {
+export type ButtonProps = Omit<PressableAttributes, 'href'> & {
   variant?: ButtonVariant;
   size?: 'default' | 'wide' | 'small';
   surface?: ControlSurface;
-  pending?: boolean;
-  disabled?: boolean;
   class?: string;
   children: Snippet;
-};
+} & (
+    | { href?: undefined; pending?: boolean; disabled?: boolean }
+    | { href: string; pending?: never; disabled?: never }
+  );
 
 export type BlockProps = {
   variant: 'card' | 'tile' | 'notice' | 'outline';

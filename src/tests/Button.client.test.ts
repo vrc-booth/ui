@@ -12,7 +12,10 @@ const children = createRawSnippet(() => ({
 const render = (props: Omit<ButtonProps, 'children'>) => {
   const target = document.createElement('div');
   document.body.append(target);
-  const mounted = mount(Button, { target, props: { ...props, children } });
+  const mounted = mount(Button, {
+    target,
+    props: { ...props, children } as ButtonProps,
+  });
   cleanup = () => unmount(mounted);
   return target;
 };
@@ -131,7 +134,21 @@ describe('Button', () => {
     const link = target.querySelector('a');
     expect(link?.getAttribute('href')).toBe('/products');
     expect(link?.hasAttribute('disabled')).toBe(false);
+    expect(link?.hasAttribute('type')).toBe(false);
     expect(target.querySelector('button')).toBeNull();
+  });
+
+  it('type 을 생략하면 기본으로 button 이고 submit 을 넘기면 유지한다', () => {
+    const defaultTarget = render({});
+    expect(defaultTarget.querySelector('button')?.getAttribute('type')).toBe(
+      'button',
+    );
+    cleanup?.();
+
+    const submitTarget = render({ type: 'submit' });
+    expect(submitTarget.querySelector('button')?.getAttribute('type')).toBe(
+      'submit',
+    );
   });
 
   it.each([

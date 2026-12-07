@@ -6,6 +6,7 @@
     variant,
     surface = 'default',
     disabled = false,
+    type = 'button',
     class: className = '',
     children,
     ...rest
@@ -49,5 +50,7 @@
 {#if rest.href !== undefined}
   <a {...rest} class={classes}>{@render content()}</a>
 {:else}
-  <button {...rest} {disabled} class={classes}>{@render content()}</button>
+  <button {...rest} {type} {disabled} class={classes}
+    >{@render content()}</button
+  >
 {/if}

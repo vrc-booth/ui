@@ -8,6 +8,7 @@
     surface = 'page',
     pending = false,
     disabled = false,
+    type = 'button',
     class: className = '',
     children,
     ...rest
@@ -101,7 +102,7 @@
     {@render children()}
   </a>
 {:else}
-  <button {...rest} class={classes} disabled={blocked} aria-busy={busy}>
+  <button {...rest} {type} class={classes} disabled={blocked} aria-busy={busy}>
     {#if busy}<IconLoader2
         aria-hidden="true"
         class="size-4 shrink-0 animate-spin"

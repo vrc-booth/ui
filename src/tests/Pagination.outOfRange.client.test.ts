@@ -50,4 +50,14 @@ describe('pagination when the current page is past the last page', () => {
     render(10, 3);
     expect(pageNumbers()).toEqual(['1', '2', '3']);
   });
+
+  it('keeps page numbers starting from 1 when the page is below 1', () => {
+    render(0, 8);
+    expect(pageNumbers()).toEqual(['1', '2', '3', '4']);
+    cleanup?.();
+
+    render(-5, 8);
+    expect(pageNumbers()).toEqual(['1', '2', '3', '4']);
+    expect(target.querySelector('nav')?.textContent).not.toContain('… …');
+  });
 });

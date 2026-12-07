@@ -18,7 +18,20 @@
     onchange,
   }: Props = $props();
   let score = $state(untrack(() => initial));
+  let isDisabled = $state(untrack(() => disabled));
 </script>
 
-<ScoreInput bind:score label="Rate" {clearLabel} {disabled} {size} {onchange} />
+<ScoreInput
+  bind:score
+  label="Rate"
+  {clearLabel}
+  disabled={isDisabled}
+  {size}
+  {onchange}
+/>
 <output>{score}</output>
+<button
+  type="button"
+  data-toggle-disabled
+  onclick={() => (isDisabled = !isDisabled)}>Toggle</button
+>

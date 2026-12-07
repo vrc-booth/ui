@@ -33,6 +33,10 @@
   let previewScore = $state<number | null>(null);
   const displayScore = $derived(disabled ? score : (previewScore ?? score));
 
+  $effect(() => {
+    if (disabled) previewScore = null;
+  });
+
   const clamp = (value: number) => Math.max(0, Math.min(10, value));
 
   const setScore = (next: number) => {

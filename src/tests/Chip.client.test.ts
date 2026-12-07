@@ -61,4 +61,14 @@ describe('Chip', () => {
     expect(classes.filter((token) => token.includes('hover:'))).toEqual([]);
     expect(chip?.getAttribute('aria-pressed')).toBe('true');
   });
+
+  it('버튼 칩은 type 을 생략하면 button 이고 링크 칩에는 type 이 붙지 않는다', () => {
+    const buttonChip = render({ variant: 'filter' });
+    expect(buttonChip?.getAttribute('type')).toBe('button');
+    cleanup?.();
+
+    const linkChip = render({ variant: 'tag', href: '/tag/1' });
+    expect(linkChip?.tagName).toBe('A');
+    expect(linkChip?.hasAttribute('type')).toBe(false);
+  });
 });

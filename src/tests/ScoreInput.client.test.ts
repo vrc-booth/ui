@@ -101,6 +101,32 @@ describe('ScoreInput', () => {
     expect(filled()).toBe(1);
   });
 
+  it('미리보기 중 비활성화되었다가 풀리면 이전 미리보기가 남지 않는다', () => {
+    const { target, slider } = render({ initial: 2 });
+    const filled = () =>
+      slider.querySelectorAll('.tabler-icon-star-filled').length;
+    const toggleDisabled = () => {
+      target
+        .querySelector<HTMLButtonElement>('[data-toggle-disabled]')
+        ?.click();
+      flushSync();
+    };
+
+    slider
+      .querySelectorAll('button')[3]
+      .dispatchEvent(
+        new MouseEvent('mousemove', { clientX: 1, bubbles: true }),
+      );
+    flushSync();
+    expect(filled()).toBe(4);
+
+    toggleDisabled();
+    expect(filled()).toBe(1);
+
+    toggleDisabled();
+    expect(filled()).toBe(1);
+  });
+
   it('지우기 이름을 넘기면 점수가 있을 때만 지우기를 보인다', () => {
     const { target } = render({ initial: 4 });
     const clear = () =>

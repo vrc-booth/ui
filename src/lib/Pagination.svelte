@@ -19,7 +19,7 @@
 
   const currentPage = $derived(pendingPage ?? page);
   const pages = $derived.by(() => {
-    const anchor = Math.min(currentPage, maxPage);
+    const anchor = Math.max(1, Math.min(currentPage, maxPage));
     const min = Math.max(anchor - 3, 1);
     const max = Math.min(anchor + 3, maxPage);
     return Array.from({ length: max - min + 1 }, (_, i) => min + i);
