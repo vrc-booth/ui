@@ -5,6 +5,7 @@ import DisclosureHarness from './DisclosureHarness.svelte';
 let cleanup: (() => void) | undefined;
 
 const render = (props: {
+  variant?: 'icon' | 'row';
   disabled?: boolean;
   onOpenChange?: (open: boolean) => void;
 }) => {
@@ -64,5 +65,64 @@ describe('Disclosure', () => {
     expect(trigger.classList).toContain('min-h-11');
     expect(trigger.classList).toContain('min-w-11');
     expect(trigger.classList).toContain('rounded-lg');
+  });
+
+  it('아이콘 변형은 화살표를 그리지 않는다', () => {
+    const { trigger } = render({});
+
+    expect(trigger.querySelector('svg')).toBeNull();
+  });
+
+  it('줄 변형은 전체 너비 버튼이고 모바일 44px, 데스크톱 36px 이다', () => {
+    const { trigger } = render({ variant: 'row' });
+
+    expect([...trigger.classList]).toEqual(
+      expect.arrayContaining([
+        'w-full',
+        'text-left',
+        'min-h-11',
+        'md:min-h-9',
+        'focus-visible:outline-2',
+      ]),
+    );
+    expect(trigger.classList).not.toContain('justify-center');
+  });
+
+  it('줄 변형은 끝에 장식 화살표를 두고 펼침 상태에 맞춰 돌린다', async () => {
+    const { trigger, body } = render({ variant: 'row' });
+    const chevron = trigger.querySelector('svg');
+    if (!chevron) throw new Error('화살표가 없다');
+    expect(trigger.lastElementChild).toBe(chevron);
+    expect(chevron.getAttribute('aria-hidden')).toBe('true');
+    expect(chevron.classList).not.toContain('rotate-180');
+
+    trigger.click();
+    flushSync();
+    expect(chevron.classList).toContain('rotate-180');
+    expect(body()).toBe(true);
+
+    trigger.click();
+    flushSync();
+    expect(chevron.classList).not.toContain('rotate-180');
+    await vi.waitFor(() => expect(body()).toBe(false));
+  });
+
+  it('줄 변형도 접힌 내용을 DOM 에 숨겨 두고 트리거가 그 영역을 가리킨다', () => {
+    const { trigger } = render({ variant: 'row' });
+    const content = document.querySelector('p')?.closest('[hidden]');
+
+    expect(content?.textContent).toContain('Panel body');
+    expect(content?.id).toBeTruthy();
+    expect(trigger.getAttribute('aria-controls')).toBe(content?.id);
+  });
+
+  it('줄 변형도 비활성이면 눌러도 열리지 않는다', () => {
+    const { trigger, body } = render({ variant: 'row', disabled: true });
+
+    trigger.click();
+    flushSync();
+
+    expect(trigger.disabled).toBe(true);
+    expect(body()).toBe(false);
   });
 });

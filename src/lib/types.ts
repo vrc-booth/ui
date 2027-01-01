@@ -232,6 +232,7 @@ export type TooltipProps = {
 };
 
 export type DisclosureProps = {
+  variant?: 'icon' | 'row';
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   disabled?: boolean;
