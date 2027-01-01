@@ -1,5 +1,10 @@
 <script lang="ts">
-  import { IconMenu2, IconMoon, IconX } from '@tabler/icons-svelte';
+  import {
+    IconMenu2,
+    IconMoon,
+    IconSpeakerphone,
+    IconX,
+  } from '@tabler/icons-svelte';
   import { Block, Button, Disclosure, Tooltip } from '../lib/index.js';
 </script>
 
@@ -34,4 +39,22 @@
       <p>열리지 않는 내용</p>
     </Disclosure>
   </div>
+  <Block variant="notice" padding="none" class="p-1">
+    <Disclosure variant="row" contentClass="pt-1 pr-3 pb-2 pl-9 text-xs">
+      {#snippet trigger({ open })}
+        <IconSpeakerphone class="size-4 shrink-0" aria-hidden="true" />
+        <span class="min-w-0 flex-1 text-xs" class:truncate={!open}>
+          줄 전체를 눌러 펼치는 안내입니다. 접혀 있을 때는 긴 문장을 한 줄로
+          줄이고, 펼치면 문장 전체와 아래의 상세 내용을 함께 보여 줍니다.
+        </span>
+      {/snippet}
+      <p>펼친 내용</p>
+    </Disclosure>
+    <Disclosure variant="row" disabled>
+      {#snippet trigger()}
+        <span class="text-xs">줄 접기 비활성</span>
+      {/snippet}
+      <p>열리지 않는 내용</p>
+    </Disclosure>
+  </Block>
 </div>

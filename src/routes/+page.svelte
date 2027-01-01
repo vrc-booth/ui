@@ -89,7 +89,7 @@
     @vrc-booth/ui
   </h1>
 
-  <div class="grid gap-3 md:grid-cols-2">
+  <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
     {#each modes as mode (mode.id)}
       <section
         bind:this={panels[mode.id]}
