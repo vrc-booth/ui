@@ -39,6 +39,7 @@
   <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
     <Button type="button" variant="primary" size="wide">넓은 1차</Button>
     <Button variant="primary" href="#buttons">링크 1차</Button>
+    <Button variant="link" href="#buttons">글자 링크</Button>
     <Button type="button" size="small">작은 다시 시도</Button>
   </div>
   <section aria-label="작은 버튼" class="flex flex-wrap items-center gap-2">

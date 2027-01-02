@@ -39,6 +39,29 @@ describe('ScoreStars', () => {
     expect(starKinds(target)).toEqual(kinds);
   });
 
+  it.each([
+    [null, '0', '0', 'none'],
+    [0, '0', '0', 'none'],
+    [8, '4.0', '4', 'currentColor'],
+    [8.6, '4.5', '4.5', 'currentColor'],
+    [10, '5.0', '5', 'currentColor'],
+  ] as const)(
+    '간략형은 점수 %s를 별 하나와 숫자로 보이고 같은 값을 읽는다',
+    (score, visible, spoken, fill) => {
+      const target = render({
+        variant: 'compact',
+        score,
+        label: (stars) => `평점 ${stars} / 5`,
+      });
+
+      const rating = target.querySelector('[role="img"]');
+      expect(rating?.getAttribute('aria-label')).toBe(`평점 ${spoken} / 5`);
+      expect(rating?.querySelectorAll('svg')).toHaveLength(1);
+      expect(rating?.querySelector('svg')?.getAttribute('fill')).toBe(fill);
+      expect(rating?.textContent?.trim()).toBe(visible);
+    },
+  );
+
   it('별 묶음을 넘긴 이름의 그림으로 알린다', () => {
     const target = render({ score: 8, label: 'Score: 4 / 5' });
 

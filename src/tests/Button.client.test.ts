@@ -128,6 +128,17 @@ describe('Button', () => {
     expect(classes).not.toContain('bg-neutral-100');
   });
 
+  it('글자 링크는 주소와 이름을 유지하며 키보드로 포커스할 수 있다', () => {
+    const target = render({ variant: 'link', href: '/products' });
+    const link = target.querySelector('a');
+
+    expect(link?.getAttribute('href')).toBe('/products');
+    expect(link?.textContent?.trim()).toBe('Save');
+    expect(link?.tabIndex).toBe(0);
+    link?.focus();
+    expect(document.activeElement).toBe(link);
+  });
+
   it('주소를 넘기면 링크로 그리고 잠그지 않는다', () => {
     const target = render({ variant: 'primary', href: '/products' });
 
@@ -156,6 +167,7 @@ describe('Button', () => {
     'secondary',
     'outline',
     'text',
+    'link',
     'danger',
     'danger-outline',
   ] as const)(
