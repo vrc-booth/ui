@@ -5,6 +5,7 @@
   import AlertDemo from './AlertDemo.svelte';
   import BlockDemo from './BlockDemo.svelte';
   import ButtonDemo from './ButtonDemo.svelte';
+  import CarouselDemo from './CarouselDemo.svelte';
   import ChipBadgeDemo from './ChipBadgeDemo.svelte';
   import DialogDemo from './DialogDemo.svelte';
   import EmptyStateDemo from './EmptyStateDemo.svelte';
@@ -173,6 +174,7 @@
         <ScoreDemo />
         <AlertDemo />
         <TabsSwitchDemo />
+        <CarouselDemo />
         <EmptyStateDemo />
         <SkeletonDemo />
 

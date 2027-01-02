@@ -5,6 +5,7 @@ import BackLinkComponent from './BackLink.svelte';
 import BadgeComponent from './Badge.svelte';
 import BlockComponent from './Block.svelte';
 import ButtonComponent from './Button.svelte';
+import CarouselComponent from './Carousel.svelte';
 import CheckboxComponent from './Checkbox.svelte';
 import ChipComponent from './Chip.svelte';
 import DialogComponent from './Dialog.svelte';
@@ -36,6 +37,7 @@ import type {
   BadgeProps,
   BlockProps,
   ButtonProps,
+  CarouselProps,
   CheckboxProps,
   ChipProps,
   DialogProps,
@@ -76,6 +78,7 @@ export const BackLink: Component<BackLinkProps, object, ''> = BackLinkComponent;
 export const Badge: Component<BadgeProps, object, ''> = BadgeComponent;
 export const Block: Component<BlockProps, object, ''> = BlockComponent;
 export const Button: Component<ButtonProps, object, ''> = ButtonComponent;
+export const Carousel: Component<CarouselProps, object, ''> = CarouselComponent;
 export const Checkbox: Component<CheckboxProps, object, 'checked'> =
   CheckboxComponent;
 export const Chip: Component<ChipProps, object, ''> = ChipComponent;
