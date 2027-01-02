@@ -87,6 +87,7 @@ export type ButtonVariant =
   | 'secondary'
   | 'outline'
   | 'text'
+  | 'link'
   | 'icon'
   | 'danger'
   | 'danger-outline';
@@ -285,11 +286,13 @@ export type TopMenuItem = {
 
 export type ScoreStarsProps = {
   score: number | null | undefined;
-  label: string;
+  label: string | ((stars: number) => string);
   countText?: string;
-  size?: 'sm' | 'md';
   class?: string;
-};
+} & (
+  | { variant?: 'stars'; size?: 'sm' | 'md' }
+  | { variant: 'compact'; size?: never }
+);
 
 export type ScoreInputProps = {
   score: number;

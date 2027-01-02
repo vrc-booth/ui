@@ -45,6 +45,7 @@
     secondary: `${on.fill} aria-[current=true]:bg-(--color-brand) aria-[current=true]:text-white aria-[pressed=true]:bg-(--color-brand) aria-[pressed=true]:text-white`,
     outline: 'border border-neutral-200 dark:border-neutral-700',
     text: 'font-medium',
+    link: 'font-medium text-neutral-600 dark:text-neutral-400',
     icon: 'min-w-11 text-neutral-500 dark:text-neutral-400',
     danger: 'bg-red-600 text-white',
     'danger-outline':
@@ -56,6 +57,7 @@
     secondary: on.fillPadding,
     outline: 'px-4 md:min-h-9',
     text: 'px-3 py-1.5',
+    link: 'md:min-h-9',
     icon: 'p-2.5',
     danger: 'px-4',
     'danger-outline': 'px-4 py-2',
@@ -66,6 +68,7 @@
     secondary: `${on.fillHover} aria-[current=true]:hover:bg-(--color-brand) aria-[pressed=true]:hover:bg-(--color-brand-deep)`,
     outline: 'hover:bg-neutral-100 dark:hover:bg-neutral-800',
     text: 'hover:bg-neutral-100 dark:hover:bg-neutral-800',
+    link: 'hover:text-neutral-900 hover:underline dark:hover:text-white',
     icon: `${on.bareHover} hover:text-(--color-brand) dark:hover:text-(--color-brand-light)`,
     danger: 'hover:bg-red-700',
     'danger-outline': 'hover:bg-red-50 dark:hover:bg-red-950/40',

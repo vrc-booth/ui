@@ -17,6 +17,11 @@
           label="평점 {sample / 2} / 5"
           countText="({sample * 3})"
         />
+        <ScoreStars
+          variant="compact"
+          score={sample}
+          label={(stars) => `간략 평점 ${stars} / 5`}
+        />
       </li>
     {/each}
     <li>
