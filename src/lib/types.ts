@@ -38,6 +38,17 @@ export type SelectMenuProps = {
   placeholder?: string;
 };
 
+export type CarouselProps = {
+  items: readonly { id: string }[];
+  labels: {
+    region: string;
+    previous: string;
+    next: string;
+    position: (current: number, total: number) => string;
+  };
+  children: Snippet<[index: number]>;
+};
+
 export type PaginationProps = {
   page: number;
   maxPage: number;
