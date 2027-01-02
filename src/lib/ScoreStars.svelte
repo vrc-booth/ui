@@ -35,7 +35,10 @@
           class="size-3 shrink-0 text-amber-500"
         />
       {:else}
-        <IconStar aria-hidden="true" class="size-3 shrink-0 text-neutral-400" />
+        <IconStar
+          aria-hidden="true"
+          class="size-3 shrink-0 text-neutral-400 dark:text-neutral-600"
+        />
       {/if}
       <span aria-hidden="true" class="text-xs tabular-nums"
         >{halfStars === 0 ? '0' : halfStars.toFixed(1)}</span

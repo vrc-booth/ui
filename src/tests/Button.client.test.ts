@@ -128,15 +128,16 @@ describe('Button', () => {
     expect(classes).not.toContain('bg-neutral-100');
   });
 
-  it('글자 링크는 주소와 이름을 유지하며 키보드로 포커스할 수 있다', () => {
+  it('글자 링크는 바탕과 가로 여백 없이 줄 높이를 지키고 올리면 밑줄을 긋는다', () => {
     const target = render({ variant: 'link', href: '/products' });
-    const link = target.querySelector('a');
+    const classes = [...(target.querySelector('a')?.classList ?? [])];
 
-    expect(link?.getAttribute('href')).toBe('/products');
-    expect(link?.textContent?.trim()).toBe('Save');
-    expect(link?.tabIndex).toBe(0);
-    link?.focus();
-    expect(document.activeElement).toBe(link);
+    expect(classes).toEqual(
+      expect.arrayContaining(['min-h-11', 'md:min-h-9', 'hover:underline']),
+    );
+    expect(
+      classes.filter((name) => /(?:^|:)(?:bg|p|px|pl|pr|ps|pe)-/.test(name)),
+    ).toEqual([]);
   });
 
   it('주소를 넘기면 링크로 그리고 잠그지 않는다', () => {
@@ -144,6 +145,7 @@ describe('Button', () => {
 
     const link = target.querySelector('a');
     expect(link?.getAttribute('href')).toBe('/products');
+    expect(link?.textContent?.trim()).toBe('Save');
     expect(link?.hasAttribute('disabled')).toBe(false);
     expect(link?.hasAttribute('type')).toBe(false);
     expect(target.querySelector('button')).toBeNull();
