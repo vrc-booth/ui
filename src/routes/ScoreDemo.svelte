@@ -20,7 +20,7 @@
         <ScoreStars
           variant="compact"
           score={sample}
-          label={(stars) => `평점 ${stars} / 5`}
+          label={(stars) => `간략 평점 ${stars} / 5`}
         />
       </li>
     {/each}
